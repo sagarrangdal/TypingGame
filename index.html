@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeQuest - Learn to Type Faster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- HOME -->
+    <div id="screen-home" class="screen">
+      <div class="sc-home">
+        <div>
+          <span class="logo-icon">&#x26A1;</span>
+          <div class="logo-text">TYPEQUEST</div>
+        </div>
+        <p class="subtitle">Master the keyboard, one key at a time</p>
+        <button class="btn btn-primary" onclick="startGame()">START</button>
+        <div class="home-stats">
+          <span id="home-level">Level 1</span>
+          <span id="home-score">Score: 0</span>
+        </div>
+        <button class="btn btn-secondary" onclick="showScreen('screen-levels')">Level Select</button>
+      </div>
+    </div>
+
+    <!-- LEVEL SELECT -->
+    <div id="screen-levels" class="screen">
+      <div class="sc-levels">
+        <div class="levels-header">
+          <button class="btn btn-back" onclick="showScreen('screen-home')">&larr; Back</button>
+          <h2>Select Level</h2>
+        </div>
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="screen-game" class="screen">
+      <div class="sc-game">
+        <div class="game-header">
+          <button class="btn btn-back" onclick="quitGame()">&times;</button>
+          <div class="game-level-info">
+            <div class="level-num" id="game-level-num">LEVEL 1</div>
+            <div class="level-name" id="game-level-name">Key Discovery</div>
+          </div>
+          <button class="mute-btn" onclick="toggleMute()">&#x1F50A;</button>
+          <div class="game-score-wrap" id="game-score">0</div>
+        </div>
+
+        <div class="game-main">
+          <div id="game-target" class="game-target"></div>
+          <div class="game-progress">
+            <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+            <span id="progress-label" class="progress-label">0/0</span>
+          </div>
+        </div>
+
+        <div id="keyboard" class="keyboard"></div>
+
+        <div class="game-stats">
+          <div class="stat"><span class="stat-label">Streak</span><span id="stat-streak" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Accuracy</span><span id="stat-accuracy" class="stat-value">100%</span></div>
+          <div class="stat"><span class="stat-label">WPM</span><span id="stat-wpm" class="stat-value">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="screen-results" class="screen">
+      <div class="sc-results">
+        <div class="results-card">
+          <div class="results-title">Level Complete!</div>
+          <div id="stars-row" class="stars-row"></div>
+          <div class="results-grid">
+            <div class="results-item"><span class="label">Score</span><span class="value" id="result-score">0</span></div>
+            <div class="results-item"><span class="label">Accuracy</span><span class="value" id="result-accuracy">0%</span></div>
+            <div class="results-item"><span class="label">WPM</span><span class="value" id="result-wpm">0</span></div>
+            <div class="results-item"><span class="label">Best Streak</span><span class="value" id="result-streak">0</span></div>
+          </div>
+          <div class="results-actions">
+            <button class="btn btn-secondary" onclick="retryLevel()">Retry</button>
+            <button class="btn btn-primary" id="btn-next" onclick="nextLevel()">Next Level &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <script src="js/sounds.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
